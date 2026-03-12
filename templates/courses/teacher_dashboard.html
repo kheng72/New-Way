@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Subjects</h2>
+    <a href="{% url 'create_subject' %}" class="btn btn-primary">Create New Subject</a>
+</div>
+
+{% if subjects %}
+<div class="row">
+    {% for subject in subjects %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ subject.subject_code }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ subject.subject_name }}</h6>
+                <p class="card-text text-muted small">
+                    Major: {{ subject.major.name|default:"Not specified" }}
+                </p>
+                <div class="mt-3">
+                    <span class="badge bg-primary rounded-pill">{{ subject.sessions.count }} Sessions</span>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent">
+                <a href="{% url 'subject_detail' subject.id %}" class="btn btn-outline-primary btn-sm w-100">View Subject</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info text-center py-5">
+    <p class="mb-0">You have not created any subjects yet.</p>
+</div>
+{% endif %}
+{% endblock %}

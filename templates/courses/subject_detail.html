@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{% url 'teacher_dashboard' %}" class="text-decoration-none">← Back to Dashboard</a>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-0">{{ subject.subject_code }} - {{ subject.subject_name }}</h2>
+        <p class="text-muted mb-0">Manage your class sessions</p>
+    </div>
+    <a href="{% url 'create_session' subject.id %}" class="btn btn-success">Add Session</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white pt-3 pb-3">
+        <h4 class="card-title mb-0">Class Sessions</h4>
+    </div>
+    <div class="card-body p-0">
+        {% if sessions %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Date & Time</th>
+                        <th>Device/Location</th>
+                        <th>Attendees</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for session in sessions %}
+                    <tr>
+                        <td class="ps-4">
+                            <strong>{{ session.start_time|date:"F j, Y" }}</strong><br>
+                            <small class="text-muted">{{ session.start_time|date:"g:i A" }} - {{ session.end_time|date:"g:i A" }}</small>
+                        </td>
+                        <td>
+                            {{ session.room.room_code|default:"No Room" }}<br>
+                            <small class="text-muted">{{ session.device.deviceName|default:"No Device" }}</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-info text-dark">{{ session.attendances.count }} / {{ session.max_students }}</span>
+                        </td>
+                        <td>
+                            {% if session.is_active %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ session.status|title }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'session_detail' session.id %}" class="btn btn-sm btn-outline-primary shadow-sm">Manage</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="p-5 text-center text-muted">
+            <p class="mb-3">No sessions have been scheduled yet.</p>
+            <a href="{% url 'create_session' subject.id %}" class="btn btn-outline-success">Schedule First Session</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

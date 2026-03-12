@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-7">
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+
+                <h3 class="text-center mb-4">Register</h3>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                    {% endif %}
+
+                    <!-- ROLE + STUDENT ID -->
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ form.role.label }}
+                            </label>
+                            {{ form.role }}
+
+                            {% if form.role.errors %}
+                            <div class="text-danger small">
+                                {{ form.role.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6 mb-3" id="wrapper_student_id">
+                            <label class="form-label fw-semibold">
+                                {{ form.student_id.label }}
+                            </label>
+                            {{ form.student_id }}
+
+                            {% if form.student_id.errors %}
+                            <div class="text-danger small">
+                                {{ form.student_id.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+
+                    <!-- PREFIX + NICKNAME -->
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ form.prefix.label }}
+                            </label>
+                            {{ form.prefix }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ form.nickname.label }}
+                            </label>
+                            {{ form.nickname }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- FIRST + LAST NAME -->
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ form.first_name.label }}
+                            </label>
+                            {{ form.first_name }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ form.last_name.label }}
+                            </label>
+                            {{ form.last_name }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL + PHONE -->
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ form.email.label }}
+                            </label>
+                            {{ form.email }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ form.phone.label }}
+                            </label>
+                            {{ form.phone }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- MAJOR + GENERATION -->
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ form.major.label }}
+                            </label>
+                            {{ form.major }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ form.gen.label }}
+                            </label>
+                            {{ form.gen }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ form.password1.label }}
+                            </label>
+                            {{ form.password1 }}
+
+                            {% if form.password1.help_text %}
+                            <div class="form-text small">
+                                {{ form.password1.help_text|safe }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ form.password2.label }}
+                            </label>
+                            {{ form.password2 }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROFILE IMAGE -->
+                    {% if form.img %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            {{ form.img.label }}
+                        </label>
+                        {{ form.img }}
+                    </div>
+                    {% endif %}
+
+
+                    <!-- SUBMIT -->
+                    <button type="submit" class="btn btn-primary w-100 mt-3">
+                        Register
+                    </button>
+
+                    <div class="text-center mt-3">
+                        <p class="mb-0">
+                            Already have an account?
+                            <a href="{% url 'login' %}">
+                                Login here
+                            </a>
+                        </p>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function(){
+
+    const roleSelect = document.getElementById('id_role');
+    const studentWrapper = document.getElementById('wrapper_student_id');
+    const studentInput = document.getElementById('id_student_id');
+
+    function toggleStudentId(){
+
+        const selected = roleSelect.options[roleSelect.selectedIndex].text.toLowerCase();
+
+        if(selected === 'student'){
+            studentWrapper.style.display = 'block';
+            studentInput.required = true;
+        }else{
+            studentWrapper.style.display = 'none';
+            studentInput.required = false;
+            studentInput.value = '';
+        }
+
+    }
+
+    roleSelect.addEventListener('change', toggleStudentId);
+
+    toggleStudentId();
+
+});
+
+</script>
+
+{% endblock %}
